@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        button{
+            height: 50px;
+            width: 100px;
+        }
+    </style>
+</head>
+<body>
+    <h2 class="bg">Nagłówek</h2>
+    <p id="txt"></p>
+    <input type="text" id="inp">
+    <button id="btn"></button><br><br>
+    <img src="mandarynki.jpeg" height="200px" width="350px" id="img"><br>
+    <button id="color">Kolorowy</button>
+    <button id="bw">Czarno-biały</button>
+    <br><br>
+    <img src="kaki.jpeg" height="200px" width="350px" id="kaki"><br>
+    <input type="range" id="inp2" min="0" max="250"><br><br>
+    <img src="gruszka.jpg" height="200px" width="350px" id="pear"><br>
+    <input type="range" id="inp3" min="0" max="100"><br><br>
+    <img src="gozdzik.webp" height="200px" width="350px" id="carn"><br>
+    <input type="radio" name="bsn" id="blur">Blur<br>
+    <input type="radio" name="bsn" id="sepia">Sepia<br>
+    <input type="radio" name="bsn" id="negative">Negatyw<br>
+    <button id="btn2"></button>
+<script>
+    const bg = document.querySelector(".bg")
+    const txt = document.querySelector("#txt")
+    const inp = document.querySelector("#inp")
+    const btn = document.querySelector("#btn")
+    const color = document.querySelector("#color")
+    const bw = document.querySelector("#bw")
+    const img = document.querySelector("#img")
+    const kaki = document.querySelector("#kaki")
+    const inp2 = document.querySelector("#inp2")
+    const pear = document.querySelector("#pear")
+    const inp3 = document.querySelector("#inp3")
+    const carn = document.querySelector("#carn")
+    const blur = document.querySelector("#blur")
+    const sepia = document.querySelector("#sepia")
+    const negative = document.querySelector("#negative")
+    const btn2 = document.querySelector("#btn2")
+
+    btn.addEventListener("click", function(){
+        txt.innerHTML = inp.value
+        bg.style.backgroundColor = "crimson"
+    })
+
+    bw.addEventListener("click", function(){
+            img.style.filter = "grayscale(500%)"
+    })
+
+    color.addEventListener("click", function(){
+            img.style.filter = "grayscale(0)"
+    })
+
+    inp2.addEventListener("change", function(){
+        let back = inp2.value    
+        kaki.style.filter = "brightness("+ back +"%)"
+        console.log(back)
+    })
+
+    inp3.addEventListener("change", function(){
+        let back2 = inp3.value    
+        pear.style.filter = "opacity("+ back2 +"%)"
+        console.log(back2)
+    })
+
+    btn2.addEventListener("click", function(){
+        if(blur.checked){
+        carn.style.filter = "blur(20px)"
+        }
+        if(sepia.checked){
+        carn.style.filter = "sepia(100%)"
+        }
+        if(negative.checked){
+        carn.style.filter = "invert(100%)"
+    }
+    })
+</script>
+</body>
+</html>
