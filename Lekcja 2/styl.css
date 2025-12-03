@@ -1,0 +1,54 @@
+body{
+    font-family: serif;
+    text-align: center;
+    background-color: white;
+}
+
+header, footer{
+    background-color: indigo;
+    color: white;
+    font-style: italic;
+    padding: 2px;
+}
+
+#one, #two{
+    float: left;
+}
+
+#three, #four{
+    float: left;
+}
+
+section{
+    width:50%;
+    height: 470px;
+}
+
+img{
+    padding: 3px;
+    margin: 10px;
+    border: dashed 2px slateblue;
+}
+
+a{
+    color: white;
+}
+
+button{
+    background-color: slateblue;
+    color: white;
+    border: none;
+    padding-top: 10px;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    margin-top: 10px;
+}
+
+button:hover{
+    background-color: indigo;
+}
+
+#range{
+    width:80%;
+}

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Efekty obrazu</title>
+    <link rel="stylesheet" type="text/css" href="styl.css">
+</head>
+<body>
+    <header><h2>Efekty na obrazach</h2></header><br><br>
+    <section id="one"><img src="pszczola.jpg" id="bee" alt="pszczoła na fioletowym kwiatku"><br>
+    <input type="radio" name="wybor" id="blur">Blur<br>
+    <input type="radio" name="wybor" id="sepia">Sepia<br>
+    <input type="radio" name="wybor" id="negative">Negatyw<br>
+    <button id="btn1">Zastosuj</button>
+    </section><br><br><br><br>
+    <section id="two">
+        <img src="pomarancza.jpg" id="orange" alt="drzewo pomarańczy"><br>
+        <button id="color">Kolorowy</button>
+        <button id="bw">Czarno-Biały</button>
+    </section>
+    <section id="three">
+        <img src="owoce.jpg" id="fruit" alt="kosz pełen owoców"><br>
+        <input type="range" min="1" max="100" id="range1"><br>
+        <button id="btn2">Zastosuj</button>
+    </section>
+    <section id="four">
+        <img src="zolw.jpg" id="turtle" alt="Żółw w wodzie"><br>
+        <input type="range" min="1" max="250" id="range2"><br>
+        <button id="btn3">Zastosuj</button>
+    </section><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+    <footer>
+        <p><a href="http://www.css.com/,">Zobacz inne efekty obrazu</a></p>
+    </footer>
+    <script>
+        const bee = document.querySelector("#bee")
+        const blur = document.querySelector("#blur")
+        const sepia = document.querySelector("#sepia")
+        const negative = document.querySelector("#negative")
+        const btn1 = document.querySelector("#btn1")
+
+        const orange = document.querySelector("#orange")
+        const color = document.querySelector("#color")
+        const bw = document.querySelector("#bw")
+
+        const fruit = document.querySelector("#fruit")
+        const range1 = document.querySelector("#range1")
+        const btn2 = document.querySelector("#btn2")
+
+        const range2 = document.querySelector("#range2")
+        const turtle = document.querySelector("#turtle")
+        const btn3 = document.querySelector("#btn3")
+
+
+        btn1.addEventListener("click", function(){
+        if(blur.checked){
+        bee.style.filter = "blur(20px)"
+        }
+        if(sepia.checked){
+        bee.style.filter = "sepia(100%)"
+        }
+        if(negative.checked){
+        bee.style.filter = "invert(100%)"
+    }
+    })
+
+
+        bw.addEventListener("click", function(){
+            orange.style.filter = "grayscale(500%)"
+        })
+
+        color.addEventListener("click", function(){
+            orange.style.filter = "grayscale(0)"
+        })
+
+
+        btn2.addEventListener("click", function(){
+        fruit.style.filter = "opacity("+ range1.value +"%)"
+        })
+
+
+        btn3.addEventListener("click", function(){
+        turtle.style.filter = "brightness("+ range2.value +"%)"
+        })
+    </script>
+</body>
+</html>
