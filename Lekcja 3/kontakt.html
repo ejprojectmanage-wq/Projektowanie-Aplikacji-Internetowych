@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>Kontakt</h2>
+    Imię:
+    <input type="text" id="imie"><br>
+    Nazwisko
+    <input type="text" id="nazwisko"><br>
+    Email:
+    <input type="email" id="mail"><br>
+    Zgłoszenie:
+    <select id="wybor">
+        <option>naprawa komputerów</option>
+        <option>odzyskiwanie danych</option>
+        <option>wirusy</option>
+        <option>konfiguracja LAN</option>
+    </select><br>
+    <input type="checkbox"> Wyślij kopię wiadomości<br>
+    <button type="reset">Czyść</button>
+    <button id="send">Wyślij</button>
+    <script>
+        const send = document.querySelector("#send")
+        const imie = document.querySelector("#imie")
+        const nazwisko = document.querySelector("#nazwisko")
+        const mail = document.querySelector("#mail")
+        const wybor = document.querySelector("#wybor")
+
+        const show = document.createElement("p")
+        document.body.appendChild(show)
+        send.addEventListener("click", function(){
+            show.innerHTML = imie.value + " " + nazwisko.value + "<br>" + mail.value.toLowerCase() + "<br>" + "Usługa: " + wybor.value
+        })
+    </script>
+</body>
+</html>
